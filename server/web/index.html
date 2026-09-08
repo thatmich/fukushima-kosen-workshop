@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fire detector workshop</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/i18n.js" defer></script>
+<script src="/static/common.js" defer></script>
+<script src="/static/student.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/">Fire detector workshop</a>
+<nav><a href="/?view=board">Projector view</a><a href="/admin">Instructor</a></nav>
+</header>
+
+<main>
+<div class="masthead">
+<h1>Detect fire in photographs</h1>
+<p class="lead">Write a program that decides whether each photograph shows fire. You have 90 minutes, working in teams of three.</p>
+</div>
+
+<section class="status" aria-live="polite">
+<div><span class="status-label">Status</span><strong id="phase">Connecting</strong></div>
+<div><span class="status-label">Time remaining</span><strong id="countdown">—</strong></div>
+<div><span class="status-label">Scored on</span><strong id="benchmark">Visible images</strong></div>
+</section>
+<p id="connection" class="connection" role="status"></p>
+
+<div class="layout">
+<div class="tasks">
+
+<section class="panel" id="registration">
+<h2>Join the workshop</h2>
+<p>No account is needed. Each member of the team registers separately.</p>
+<form id="join-form">
+<label>Your name<input name="name" maxlength="60" required autocomplete="nickname" placeholder="e.g. Yuki"></label>
+<label>Team name<input name="team" maxlength="60" required placeholder="Choose a name together"></label>
+<label>Team code<span class="hint">Only if you are joining a team that already exists</span><input name="team_code" maxlength="80" autocapitalize="characters" placeholder="Leave blank to create a team"></label>
+<button type="submit">Register</button>
+</form>
+<p class="notice" id="join-message" role="status"></p>
+<details>
+<summary>Already registered in another browser?</summary>
+<form id="restore-form">
+<label>Your saved student code<input name="student_code" required autocomplete="off"></label>
+<button class="secondary" type="submit">Restore registration</button>
+</form>
+</details>
+</section>
+
+<section class="panel" id="identity" hidden>
+<h2>Your registration</h2>
+<dl class="record">
+<div><dt>Name</dt><dd id="identity-name"></dd></div>
+<div><dt>Team</dt><dd id="identity-team"></dd></div>
+<div><dt>Team code</dt><dd><code id="team-code"></code></dd></div>
+</dl>
+<p>Give the team code to your two teammates.</p>
+<p>Paste these three lines into the scoring cell of your notebook.</p>
+<textarea id="notebook-details" rows="4" readonly aria-label="Registration details for the notebook"></textarea>
+<button id="copy-details" class="secondary">Copy</button>
+<p class="hint">Keep your student code to yourself. It is saved in this browser.</p>
+</section>
+
+<section class="plain">
+<h2>Your notebook</h2>
+<ol class="steps">
+<li>
+<a class="download" href="/notebook.ipynb">Download the notebook</a>
+</li>
+<li>
+Upload it to Google Colab: choose File, then Upload notebook, and select the file you downloaded.
+<a href="https://colab.research.google.com/" target="_blank" rel="noreferrer">Open Google Colab</a>
+</li>
+<li>
+Run all the cells, paste your registration details into the scoring cell, and submit.
+</li>
+</ol>
+<p class="hint">A local Jupyter installation also works. Colab can only reach this site if it has a public address.</p>
+</section>
+
+</div>
+
+<section class="board">
+<div class="board-heading">
+<h2>Leaderboard</h2>
+<div class="tabs" role="tablist" aria-label="Leaderboard">
+<button id="teams-tab" role="tab" aria-selected="true">Teams</button>
+<button id="individual-tab" role="tab" aria-selected="false">Individuals</button>
+</div>
+</div>
+<p class="hint" id="board-note">A team's score is the middle value of its three members' best scores.</p>
+<div class="table-wrap"><table><thead id="board-head"></thead><tbody id="board-body"></tbody></table></div>
+<p class="hint" id="board-empty">No submissions yet. You can test on your own before others join.</p>
+<p class="hint">People who have not registered or not submitted count as zero. Equal scores share a rank.</p>
+<div class="board-footer">
+<span id="updated">Updates every 5 seconds</span>
+<button id="refresh" class="text-button">Refresh</button>
+</div>
+</section>
+</div>
+
+<section class="reference">
+<h2>How scoring works</h2>
+<p class="formula"><code>score = max(0, 100 × (correct fire detections − 3 × false alarms) / fire images)</code></p>
+<p>An image counts as fire when a flame is visible, including candles and lit gas burners. Smoke alone, glowing electric burners, and orange objects do not count.</p>
+<p>After 60 minutes the images change. Your final rank is calculated from those new images.</p>
+</section>
+</main>
+
+<footer class="site-footer">Look at the images your detector gets wrong, and try another approach.</footer>
+</body>
+</html>

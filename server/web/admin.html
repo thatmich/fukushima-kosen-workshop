@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructor controls</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/i18n.js" defer></script>
+<script src="/static/common.js" defer></script>
+<script src="/static/admin.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/">Fire detector workshop</a>
+<nav><a href="/?view=board" target="_blank">Projector view</a><a href="/">Student site</a></nav>
+</header>
+
+<main>
+<div class="masthead">
+<h1>Instructor controls</h1>
+<p class="lead">Start scoring, change to the hidden images, and publish the final ranking.</p>
+</div>
+
+<section class="panel" id="login">
+<h2>Sign in</h2>
+<p>The password is stored on your server, or use the admin password you configured.</p>
+<p class="formula"><code>private/admin-token.txt</code></p>
+<form id="login-form">
+<label>Instructor password<input id="password" type="password" required autocomplete="current-password"></label>
+<button type="submit">Sign in</button>
+</form>
+</section>
+<p id="message" class="notice" role="status"></p>
+
+<section id="controls" hidden>
+
+<section class="status">
+<div><span class="status-label">Status</span><strong id="phase">—</strong></div>
+<div><span class="status-label">Time remaining</span><strong id="countdown">—</strong></div>
+<div><span class="status-label">Registered</span><strong id="registered">0 students</strong></div>
+</section>
+<p id="connection" class="connection" role="status"></p>
+
+<ol class="stages">
+<li class="stage">
+<h2>Start the workshop</h2>
+<p>Opens scoring on the visible images.</p>
+<label>Time limit for visible images (minutes)<input id="visible-minutes" type="number" min="0.05" max="240" step="0.05" value="60"></label>
+<button id="start" data-action="start">Start scoring</button>
+<p class="hint" id="visible-count">0 students submitted</p>
+</li>
+<li class="stage">
+<h2>Switch to the hidden images</h2>
+<p>Do this after about 60 minutes.</p>
+<label>Time limit for hidden images (minutes)<input id="hidden-minutes" type="number" min="0.05" max="60" step="0.05" value="5"></label>
+<button id="reveal" data-action="reveal">Reveal the hidden images</button>
+<p>Tell students to stop changing their detector and run these two lines.</p>
+<p class="formula"><code>use_hidden_set()</code></p>
+<p class="formula"><code>submit(NAME, TEAM)</code></p>
+<p class="hint" id="hidden-count">0 students submitted</p>
+</li>
+<li class="stage">
+<h2>Publish the final ranking</h2>
+<p>Re-scores the saved hidden predictions and publishes each student's best hidden score. A team's score is the middle value of its three members' scores.</p>
+<button id="finalize" data-action="finalize">Publish the final ranking</button>
+<p class="hint">Available after the hidden deadline. Safe to run more than once.</p>
+</li>
+</ol>
+
+<section class="plain">
+<h2>Rehearsal and records</h2>
+<div class="button-row">
+<button id="short-test" class="secondary">Use short test timings</button>
+<button id="export" class="secondary">Download submissions CSV</button>
+<button id="new-session" class="secondary">New workshop</button>
+<button id="logout" class="text-button">Sign out</button>
+</div>
+<p>To test alone: open the student site, create a team, download the notebook, and submit as yourself. The two missing teammates count as zero, so the team score is zero, but your individual score is calculated normally.</p>
+<p class="hint">Starting a new workshop clears the live ranking and the registration list. Earlier records stay in the database. Students register again for the new session.</p>
+</section>
+
+<section class="board">
+<h2>Current participants</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Team</th><th>Best published score</th><th>Submitted</th></tr></thead>
+<tbody id="participants"></tbody>
+</table></div>
+</section>
+
+</section>
+</main>
+</body>
+</html>

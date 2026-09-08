@@ -1,0 +1,6 @@
+# Optional Linux build workaround when Docker's bridge DNS cannot reach PyPI.
+# This changes build networking only; the running app keeps its normal network.
+services:
+  app:
+    build:
+      network: host
