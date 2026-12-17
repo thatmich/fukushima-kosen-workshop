@@ -110,10 +110,35 @@ class ServerTest(unittest.TestCase):
         response = self.client.post('/api/join', content='x'*20001, headers={'Content-Type':'application/json'})
         self.assertEqual(response.status_code, 413)
 
+    def test_team_sizes_one_to_three(self):
+        solo = self.join('Solo', team='Solo team')
+        d1 = self.join('Duo1', team='Duo team'); d2 = self.join('Duo2', team='Duo team', team_code=d1['team_code'])
+        t1 = self.join('Trio1', team='Trio team')
+        t2 = self.join('Trio2', team='Trio team', team_code=t1['team_code'])
+        t3 = self.join('Trio3', team='Trio team', team_code=t1['team_code'])
+        self.assertEqual(self.client.post('/api/join', json=dict(name='Fourth', team='Trio team', team_code=t1['team_code'])).status_code, 409)
+        self.control('start')
+        labels = self.data['visible']['labels']
+        half = labels.copy()
+        ones = [i for i, v in enumerate(labels) if v == 1]
+        for i in ones[:len(ones)//2]:
+            half[i] = 0
+        half_score = self.send(self.payload(d2, predictions=half))['score']
+        self.send(self.payload(solo)); self.send(self.payload(d1))
+        self.send(self.payload(t1)); self.send(self.payload(t2, predictions=half))
+        teams = {t['team']: t for t in self.client.get('/api/leaderboard').json()['teams']}
+        self.assertEqual(teams['Solo team']['score'], 100)                      # solo: own best
+        self.assertAlmostEqual(teams['Duo team']['score'], (100 + half_score) / 2)  # duo: mean of two
+        self.assertAlmostEqual(teams['Trio team']['score'], half_score)          # trio: middle of 100, half, 0
+        self.assertEqual((teams['Solo team']['members'], teams['Solo team']['submitted']), (1, 1))
+        self.assertEqual((teams['Duo team']['members'], teams['Duo team']['submitted']), (2, 2))
+        self.assertEqual((teams['Trio team']['members'], teams['Trio team']['submitted']), (3, 2))
+
     def test_hidden_finalization_medians_persistence_and_reset(self):
         a = self.join('A'); b = self.join('B', team_code=a['team_code']); c = self.join('C', team_code=a['team_code'])
         self.control('start')
         self.send(self.payload(a))
+        # Trio: median of the three registered members; B and C have not submitted yet.
         self.assertEqual(self.client.get('/api/leaderboard').json()['teams'][0]['score'], 0)
         self.send(self.payload(b))
         self.assertEqual(self.client.get('/api/leaderboard').json()['teams'][0]['score'], 100)

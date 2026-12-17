@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import statistics
 import sqlite3
 import time
 import unicodedata
@@ -260,8 +261,9 @@ class Workshop:
         teams = []
         for row in db.execute("SELECT name FROM teams WHERE session=? ORDER BY rowid", (session,)):
             members = [r for r in individual if r["team"] == row["name"]]
-            values = sorted([r["score"] for r in members] + [0] * (3 - len(members)))
-            teams.append(dict(team=row["name"], score=values[1], members=len(members), submitted=sum(r["submitted"] for r in members)))
+            # Teams have 1-3 members; the team score is the median of the registered members' best scores.
+            team_score = statistics.median([r["score"] for r in members]) if members else 0
+            teams.append(dict(team=row["name"], score=team_score, members=len(members), submitted=sum(r["submitted"] for r in members)))
         for items in (individual, teams):
             items.sort(key=lambda r: -r["score"])
             for i, row in enumerate(items):

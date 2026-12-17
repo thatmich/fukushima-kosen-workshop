@@ -9,7 +9,7 @@ const ja = {
 
   // Student masthead
   "Detect fire in photographs":"写真から炎を見つける",
-  "Write a program that decides whether each photograph shows fire. You have 90 minutes, working in teams of three.":"それぞれの写真に炎が写っているかどうかを判定するプログラムを書きます。3人1組で、制限時間は90分です。",
+  "Write a program that decides whether each photograph shows fire. You have 90 minutes. Teams have one to three people, so you can also work alone or in a pair.":"それぞれの写真に炎が写っているかどうかを判定するプログラムを書きます。1〜3人のチームで、制限時間は90分です。1人やペアでも参加できます。",
 
   // Status readout
   "Status":"状態", "Connecting":"接続中", "Time remaining":"残り時間", "Scored on":"採点対象",
@@ -32,7 +32,7 @@ const ja = {
 
   // Registration result
   "Your registration":"登録情報", "Name":"名前", "Team":"チーム",
-  "Give the team code to your two teammates.":"チームコードを他の2人に伝えてください。",
+  "If you have teammates, give them the team code.":"チームメイトがいる場合は、チームコードを伝えてください。",
   "Paste these three lines into the scoring cell of your notebook.":"次の3行を、ノートブックの採点セルに貼り付けてください。",
   "Registration details for the notebook":"ノートブックに貼り付ける登録情報",
   "Copy":"コピーする", "Copied":"コピーしました",
@@ -49,10 +49,10 @@ const ja = {
 
   // Leaderboard
   "Leaderboard":"ランキング", "Teams":"チーム別", "Individuals":"個人別",
-  "A team's score is the middle value of its three members' best scores.":"チームの得点は、3人それぞれの最高得点のうち真ん中の値です。",
+  "A team's score is the median of its members' best scores (1 to 3 people).":"チームの得点は、メンバー（1〜3人）それぞれの最高得点の中央値です。",
   "Each student's best score on the images currently being scored.":"現在の採点対象の画像に対する、各自の最高得点です。",
   "No submissions yet. You can test on your own before others join.":"まだ提出がありません。ほかの人を待たずに1人で試すこともできます。",
-  "People who have not registered or not submitted count as zero. Equal scores share a rank.":"登録していない人や提出していない人は0点として計算します。同じ得点の場合は同じ順位になります。",
+  "Team members who have not submitted yet count as zero. Equal scores share a rank.":"まだ提出していないメンバーは0点として計算します。同じ得点の場合は同じ順位になります。",
   "Updates every 5 seconds":"5秒ごとに自動更新します", "Updated {time}":"更新 {time}", "Refresh":"更新する",
   "Rank":"順位", "Score":"得点", "Student":"学生", "Submitted":"提出済み",
   "Best published score":"公開中の最高得点", "Yes":"はい", "No":"いいえ",
@@ -79,13 +79,13 @@ const ja = {
   "Reveal the hidden images":"未公開画像を公開する",
   "Tell students to stop changing their detector and run these two lines.":"検出器の変更をやめて、次の2行を実行するよう学生に伝えてください。",
   "Publish the final ranking":"最終順位を公開する",
-  "Re-scores the saved hidden predictions and publishes each student's best hidden score. A team's score is the middle value of its three members' scores.":"保存された未公開画像の予測を再採点し、各自の最高得点を公開します。チームの得点は、3人の得点のうち真ん中の値です。",
+  "Re-scores the saved hidden predictions and publishes each student's best hidden score. A team's score is the median of its members' scores.":"保存された未公開画像の予測を再採点し、各自の最高得点を公開します。チームの得点は、メンバーの得点の中央値です。",
   "Available after the hidden deadline. Safe to run more than once.":"未公開画像の提出締切後に実行できます。何度実行しても問題ありません。",
   "Rehearsal and records":"リハーサルと記録",
   "Use short test timings":"短い時間でテストする",
   "Download submissions CSV":"提出記録をCSVでダウンロード",
   "New workshop":"新しい回を始める", "Sign out":"ログアウト",
-  "To test alone: open the student site, create a team, download the notebook, and submit as yourself. The two missing teammates count as zero, so the team score is zero, but your individual score is calculated normally.":"1人でテストする場合は、学生用ページでチームを作り、ノートブックをダウンロードして自分で提出してください。不在の2人は0点として計算されるためチーム得点は0点になりますが、個人の得点は通常どおり計算されます。",
+  "To test alone: open the student site, create a team, download the notebook, and submit as yourself. A one-person team is allowed, so your team score equals your individual score.":"1人でテストする場合は、学生用ページでチームを作り、ノートブックをダウンロードして自分で提出してください。1人のチームも認められているので、チーム得点は個人の得点と同じになります。",
   "Starting a new workshop clears the live ranking and the registration list. Earlier records stay in the database. Students register again for the new session.":"新しい回を始めると、表示中のランキングと参加登録がリセットされます。以前の記録はデータベースに残ります。学生は新しい回で登録し直してください。",
   "Current participants":"参加者一覧",
 

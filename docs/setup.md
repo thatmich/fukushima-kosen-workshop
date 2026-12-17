@@ -8,7 +8,7 @@ The website, registration, leaderboard, image downloads, and scoring run on your
 2. Open `http://127.0.0.1:8000`. Enter a name and team, leaving team code blank to create the team. Save your personal student code. No roster or attendance count is needed.
 3. Open `http://127.0.0.1:8000/admin` in another tab. Read the generated instructor password with `cat private/admin-token.txt` and log in. Click **Use short test timings**, then **Start visible scoring**. This opens one minute of visible submissions; reveal can happen earlier.
 4. Download the notebook from the student page. For a localhost test, open it in local Jupyter, run all, paste the three registration values into the scoring cell, and run that cell. With the project's build dependencies installed, local Jupyter can be started using `.venv/bin/python -m jupyter lab` (install `jupyterlab` if missing).
-5. Confirm your score and failure thumbnails. One person's team score is zero because its three slots contain `[your score, 0, 0]`; use the individual tab for solo testing.
+5. Confirm your score and failure thumbnails. A one-person team is allowed, so your team score equals your individual score.
 6. Click **Reveal hidden set** in the instructor tab. Run `use_hidden_set()` and `submit(NAME, TEAM)` in the notebook. The short test gives 15 seconds; change the duration before reveal if you need more time. Hidden submissions return receipts without scores.
 7. After the countdown ends, click **Finalize hidden scores**. Both boards now use only hidden scores, recalculated from stored predictions. Download CSV if desired.
 8. Click **New workshop** to clear the live board and open fresh registration. Previous records remain in SQLite. Use 60 minutes visible and 5 minutes hidden for class. A revealed dataset is no longer secret to people who downloaded it during rehearsal; keep the rehearsal instructor-only.
@@ -83,7 +83,7 @@ If you already run a reverse proxy, forward your domain to the app on port 8000 
 
 ## Class operation
 
-The first member creates a team and shares its team code with two teammates. Each member gets a separate personal code. Teams hold at most three students. Students can restore registration using their saved personal code. Registration closes at the visible deadline or reveal. Missing scores and missing team slots count as zero; announce how incomplete teams will be handled before class.
+The first member creates a team and, if working with others, shares its team code with up to two teammates. Students may also work alone or in a pair. Each member gets a separate personal code. Teams hold at most three students. Students can restore registration using their saved personal code. Registration closes at the visible deadline or reveal. Missing scores and missing team slots count as zero; announce how incomplete teams will be handled before class.
 
 Use `/admin`: **Start visible scoring** at minute 0, **Reveal hidden set** at 60, **Finalize hidden scores** after 65. The optional `instructor/control.ipynb` calls the same API with a private password. Start and reveal set fixed server deadlines. Reveal can close visible scoring early; it cannot reopen it. No scheduled instructor process must remain running.
 

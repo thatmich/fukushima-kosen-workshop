@@ -336,10 +336,10 @@ def main():
 写真に炎が写っているかどうかを判定するプログラムを作ります。制限時間は90分です。
 Build a program that decides whether a photograph shows fire. You have 90 minutes.
 
-**チーム / Teams** — 3人1組です。1人1つのノートブックを動かします。
-チームの得点は、3人それぞれの最高得点のうち**真ん中の値**です。全員の点数が効いてきます。
-Work in teams of three, one notebook each. The team score is the **middle of the three
-individual best scores**, so everyone matters.
+**チーム / Teams** — 1〜3人のチームです。1人やペアでも参加できます。1人1つのノートブックを動かします。
+チームの得点は、メンバーそれぞれの最高得点の**中央値**です（2人なら平均）。全員の点数が効いてきます。
+Teams have one to three people; you can work alone or in a pair. One notebook each. The team score is
+the **median of the members' best scores** (the mean for a pair), so everyone matters.
 
 **進め方 / How to work**
 1. 一番上の「設定」セルに、サイトに表示された名前・チーム・個人コードを貼り付けます。

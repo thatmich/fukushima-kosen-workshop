@@ -18,7 +18,7 @@
 <main>
 <div class="masthead">
 <h1>Detect fire in photographs</h1>
-<p class="lead">Write a program that decides whether each photograph shows fire. You have 90 minutes, working in teams of three.</p>
+<p class="lead">Write a program that decides whether each photograph shows fire. You have 90 minutes. Teams have one to three people, so you can also work alone or in a pair.</p>
 </div>
 
 <section class="status" aria-live="polite">
@@ -57,7 +57,7 @@
 <div><dt>Team</dt><dd id="identity-team"></dd></div>
 <div><dt>Team code</dt><dd><code id="team-code"></code></dd></div>
 </dl>
-<p>Give the team code to your two teammates.</p>
+<p>If you have teammates, give them the team code.</p>
 <p>Paste these three lines into the scoring cell of your notebook.</p>
 <textarea id="notebook-details" rows="4" readonly aria-label="Registration details for the notebook"></textarea>
 <button id="copy-details" class="secondary">Copy</button>
@@ -91,10 +91,10 @@ Run all the cells, paste your registration details into the scoring cell, and su
 <button id="individual-tab" role="tab" aria-selected="false">Individuals</button>
 </div>
 </div>
-<p class="hint" id="board-note">A team's score is the middle value of its three members' best scores.</p>
+<p class="hint" id="board-note">A team's score is the median of its members' best scores (1 to 3 people).</p>
 <div class="table-wrap"><table><thead id="board-head"></thead><tbody id="board-body"></tbody></table></div>
 <p class="hint" id="board-empty">No submissions yet. You can test on your own before others join.</p>
-<p class="hint">People who have not registered or not submitted count as zero. Equal scores share a rank.</p>
+<p class="hint">Team members who have not submitted yet count as zero. Equal scores share a rank.</p>
 <div class="board-footer">
 <span id="updated">Updates every 5 seconds</span>
 <button id="refresh" class="text-button">Refresh</button>

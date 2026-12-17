@@ -8,7 +8,7 @@ A 90-minute competition with **Google Colab for coding and your own website for 
 ./run.sh
 ```
 
-Open **http://127.0.0.1:8000**. The site is in Japanese by default; the header picker switches between 日本語 and English and remembers the choice per browser. Register with any name and team; no roster is needed. Open **http://127.0.0.1:8000/admin** and use the password generated in `private/admin-token.txt`. Click **Use short test timings**, then **Start visible scoring**. Solo testing works; your individual score counts normally. Team scores use three slots with missing scores set to zero.
+Open **http://127.0.0.1:8000**. The site is in Japanese by default; the header picker switches between 日本語 and English and remembers the choice per browser. Register with any name and team; no roster is needed. Open **http://127.0.0.1:8000/admin** and use the password generated in `private/admin-token.txt`. Click **Use short test timings**, then **Start visible scoring**. Solo testing works: a one-person team is allowed, so its team score equals your individual score.
 
 The site downloads a notebook with the correct server and data URLs already filled in. A local Jupyter runtime can use localhost; **Colab needs a publicly reachable server URL**. For a quick test, `./scripts/tunnel.sh` starts a Cloudflare quick tunnel and runs the server with `PUBLIC_URL` set to it (new URL each run — see [setup](docs/setup.md#temporary-public-url-for-testing)). Follow [setup and HTTPS deployment](docs/setup.md) to host on your own machine or VPS.
 
@@ -29,7 +29,7 @@ The site downloads a notebook with the correct server and data URLs already fill
 
 ## Competition behavior
 
-Score: `max(0, 100 * (TP - 3 * FP) / total_positives)`. Team score is the median of three members' individual best scores. Teams self-register with up to three members; the first member shares a team code. Personal submission codes stay private. Both boards refresh every five seconds.
+Score: `max(0, 100 * (TP - 3 * FP) / total_positives)`. Team score is the median of the registered members' individual best scores (solo: own best; pair: mean of the two; trio: middle value). Teams self-register with one to three members; the first member shares a team code. Personal submission codes stay private. Both boards refresh every five seconds.
 
 Start opens 60 minutes of visible scoring. Reveal closes visible scoring and serves the previously inaccessible hidden ZIP for a five-minute submission window. Students rerun their frozen detector and submit. Finalize recalculates scores from stored hidden predictions and publishes hidden-only rankings. The server rejects new submissions at or after the deadline; retrying an already accepted request is safe. New workshop archives the rehearsal and starts fresh registration.
 

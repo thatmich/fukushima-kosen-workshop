@@ -61,7 +61,7 @@
 </li>
 <li class="stage">
 <h2>Publish the final ranking</h2>
-<p>Re-scores the saved hidden predictions and publishes each student's best hidden score. A team's score is the middle value of its three members' scores.</p>
+<p>Re-scores the saved hidden predictions and publishes each student's best hidden score. A team's score is the median of its members' scores.</p>
 <button id="finalize" data-action="finalize">Publish the final ranking</button>
 <p class="hint">Available after the hidden deadline. Safe to run more than once.</p>
 </li>
@@ -75,7 +75,7 @@
 <button id="new-session" class="secondary">New workshop</button>
 <button id="logout" class="text-button">Sign out</button>
 </div>
-<p>To test alone: open the student site, create a team, download the notebook, and submit as yourself. The two missing teammates count as zero, so the team score is zero, but your individual score is calculated normally.</p>
+<p>To test alone: open the student site, create a team, download the notebook, and submit as yourself. A one-person team is allowed, so your team score equals your individual score.</p>
 <p class="hint">Starting a new workshop clears the live ranking and the registration list. Earlier records stay in the database. Students register again for the new session.</p>
 </section>
 

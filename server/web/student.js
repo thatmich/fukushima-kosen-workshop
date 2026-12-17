@@ -28,7 +28,7 @@ $("copy-details").addEventListener("click", async () => {
 function renderBoard() {
   if (!board) return;
   text("benchmark", board.split === "hidden" ? "Hidden images (final)" : "Visible images");
-  text("board-note", mode === "teams" ? "A team's score is the middle value of its three members' best scores." : "Each student's best score on the images currently being scored.");
+  text("board-note", mode === "teams" ? "A team's score is the median of its members' best scores (1 to 3 people)." : "Each student's best score on the images currently being scored.");
   $("teams-tab").setAttribute("aria-selected", String(mode === "teams"));
   $("individual-tab").setAttribute("aria-selected", String(mode === "individual"));
   const headings = mode === "teams" ? ["Rank", "Team", "Score", "Submitted"] : ["Rank", "Student", "Team", "Score"];
@@ -36,7 +36,7 @@ function renderBoard() {
   $("board-head").replaceChildren(head); $("board-body").replaceChildren();
   board[mode].forEach(item => {
     const tr = document.createElement("tr");
-    cells(tr, mode === "teams" ? [item.rank,item.team,item.score.toFixed(1),`${item.submitted}/3`] : [item.rank,item.name,item.team,item.score.toFixed(1)]);
+    cells(tr, mode === "teams" ? [item.rank,item.team,item.score.toFixed(1),`${item.submitted}/${item.members}`] : [item.rank,item.name,item.team,item.score.toFixed(1)]);
     tr.children[mode === "teams" ? 2 : 3].classList.add("score");
     $("board-body").append(tr);
   });
