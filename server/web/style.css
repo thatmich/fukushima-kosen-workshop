@@ -112,6 +112,22 @@ nav { display: flex; align-items: center; gap: 20px; font-size: var(--size-meta)
 .connection { color: var(--accent); font-size: var(--size-meta) }
 .notice:empty, .connection:empty { display: none }
 
+/* Shown only while hidden submissions are open, on the student page and the projector. */
+.hidden-steps {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin: 8px 0;
+}
+.hidden-steps h2 { margin: 0 0 4px }
+.hidden-steps p { margin: 0 0 10px }
+.hidden-steps pre { margin: 0; font-family: var(--mono); font-size: 16px; line-height: 1.6; color: var(--accent) }
+.board-only .hidden-steps { padding: 22px 26px; margin-top: 20px }
+.board-only .hidden-steps h2 { font-size: 30px }
+.board-only .hidden-steps p { font-size: 20px }
+.board-only .hidden-steps pre { font-size: 34px }
+
 /* ---------- Layout ---------- */
 
 .layout { display: grid; grid-template-columns: 370px 1fr; gap: 40px; align-items: start; margin-top: 22px }

@@ -17,6 +17,8 @@ const ja = {
   "Visible images":"公開画像", "Hidden images (final)":"未公開画像（最終）",
   "Ready to join":"参加受付中", "Visible scoring":"公開画像で採点中", "Waiting for reveal":"新しい画像の公開待ち",
   "Hidden scoring":"未公開画像で採点中", "Submissions closed":"提出締切", "Final results":"最終結果",
+  "The new images are ready":"新しい画像が公開されました",
+  "Run these two lines in your notebook. Do not change your detector.":"ノートブックで次の2行を実行してください。検出器はもう変えません。",
 
   // Registration
   "Join the workshop":"参加登録",

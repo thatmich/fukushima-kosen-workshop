@@ -45,6 +45,7 @@ function renderBoard() {
 async function refresh() {
   try {
     board = await api("/api/leaderboard"); setState(board.state); renderBoard();
+    $("hidden-steps").hidden = board.state.phase !== "hidden";
     text("updated", "Updated {time}", {time: {date: new Date()}});
     text("connection", "");
     if (identity && identity.session !== board.state.session) {
